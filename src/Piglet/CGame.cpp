@@ -1343,7 +1343,7 @@ void CGame::PlayNarratorLine(std::string narrator_line) {
         if (narrator_sound != NULL) {
             narrator_sound->SetVolume(1.0f);
             narrator_sound->SetLayer(1);
-            narrator_sound->SetLoopMode(0);
+            narrator_sound->SetLoopMode(FALSE);
         }
         m_unk5008 = narrator_sound;
     } else if (m_unk5008 != NULL && m_unk5008->IsFinished()) {
@@ -1357,7 +1357,7 @@ void CGame::PlayNarratorLine(std::string narrator_line) {
         if (narrator_sound != NULL) {
             narrator_sound->SetVolume(1.0f);
             narrator_sound->SetLayer(1);
-            narrator_sound->SetLoopMode(0);
+            narrator_sound->SetLoopMode(FALSE);
         }
         m_unk5008 = narrator_sound;
     }

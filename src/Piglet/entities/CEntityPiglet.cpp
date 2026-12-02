@@ -862,7 +862,7 @@ void CEntityPiglet::Render(F32 dt) {
 void CEntityPiglet::PlayOSDSound(std::string name, int a2) {
     if (m_unk2D4 != NULL) {
         m_unk2D4->IsLooping();
-        m_unk2D4->SetLoopMode(0);
+        m_unk2D4->SetLoopMode(FALSE);
         m_unk2D4 = NULL;
     }
 

@@ -179,7 +179,7 @@ void CGamePartCredits::Parse(DkXmd::CChunkIterator iter) {
                 tmp = dest.GetStringValue();
                 m_unk4C = m_game->GetSoundEngine()->PlaySound2D(tmp, 0);
                 if (m_unk4C != NULL) {
-                    m_unk4C->SetLoopMode(1);
+                    m_unk4C->SetLoopMode(TRUE);
                     m_unk4C->SetLayer(2);
                     m_unk4C->SetVolume(1.0f);
                 }

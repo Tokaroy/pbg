@@ -728,13 +728,13 @@ void CGameRoomManager::OnPlayNormal() {
             if (m_unk4C != NULL) {
                 DKSND::CSound2D* sound = DkSoundGetEngine()->PlaySound2D(&tmp, 1);
                 if (sound != NULL) {
-                    sound->SetLoopMode(0);
+                    sound->SetLoopMode(FALSE);
                     sound->SetLayer(1);
                 }
             } else if (m_hero != NULL) {
                 DKSND::CSound2D* sound = DkSoundGetEngine()->PlaySound2D(&tmp, 1);
                 if (sound != NULL) {
-                    sound->SetLoopMode(0);
+                    sound->SetLoopMode(FALSE);
                     sound->SetLayer(1);
                 }
             }

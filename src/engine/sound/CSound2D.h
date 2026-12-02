@@ -1,7 +1,18 @@
 #ifndef ENGINE_SOUND_CSOUND2D_H
 #define ENGINE_SOUND_CSOUND2D_H
 
+#include <rwa/rwastream.h>
+#include <rwa/objects/rwavirtualvoiceobj.h>
 #include "engine/sound/ISound2D.h"
+#include "engine/wrap/DKW_V3d.h"
+
+#define SOUND2D_UPDATE_FLAG_VOLUME    (1 << 0)
+#define SOUND2D_UPDATE_FLAG_PITCH     (1 << 1)
+#define SOUND2D_UPDATE_FLAG_PLAYING   (1 << 2)
+#define SOUND2D_UPDATE_FLAG_RESTART   (1 << 3)
+#define SOUND2D_UPDATE_FLAG_PAUSED    (1 << 4)
+#define SOUND2D_UPDATE_FLAG_UNK5      (1 << 5)
+#define SOUND2D_UPDATE_FLAG_LOOP_MODE (1 << 6)
 
 namespace DKSND {
 
@@ -17,9 +28,20 @@ public:
     U32 m_unk20;
     BOOL m_paused;
     U32 m_unk28;
-    int m_loop_mode;
-    U32 m_unk30;
-    U8 m_unk34[0x44 - 0x34];
+    BOOL m_loop_mode;
+    RwaVirtualVoice* m_virtual_voice;
+    RwaStream* m_stream;
+    U32 m_wave_position;
+    U32 m_last_wave_position_maybe;
+    BOOL m_finished;
+
+    // This one is weird. CSound2Ds are created using CSoundEngine::CreateSound2D. From there,
+    // 0x44 bytes are allocated off the heap for a CSound2D.
+    // Some parts of CSound2D code will access this member. This member is located at offset 0x44.
+    // See the problem here?
+    //
+    // I'm not sure what to do about this yet...
+    CDKW_V3d* m_position;
 
 public:
     CSound2D(ISample* sample);
@@ -39,8 +61,8 @@ public:
     virtual void Stop();
     virtual void Pause();
     virtual void Resume();
-    virtual void SetLoopMode(int mode);
-    virtual int GetLoopMode();
+    virtual void SetLoopMode(BOOL loop_mode);
+    virtual BOOL GetLoopMode();
     virtual BOOL IsLooping();
     virtual BOOL IsFinished();
     virtual BOOL IsPlaying();
@@ -57,13 +79,15 @@ public:
     void Destroy();
     void UpdateSpecific();
     void Restart();
-    void ReleaseSpecific();
     void PlayGeneric(U32, U32);
 
     BOOL CreateSoundSpecific();
+    BOOL ReleaseSpecific();
+    BOOL GlobalUpdateSpecific();
     void CreateSound2DSpecific();
 };
-REQUIRE_SIZE(CSound2D, 0x44);
+// FIXME: 0x44
+REQUIRE_SIZE(CSound2D, 0x48);
 
 }
 
